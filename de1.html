@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ÔN TẬP TOÁN 8 — ĐỀ 8 | Trường THCS Tân Xuân</title>
+
+  <!-- Font Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            navy: {
+              DEFAULT: '#1e3a5f',
+              light: '#2a4f7f',
+              dark: '#152944',
+              soft: '#e8eff7'
+            },
+            tealbrand: {
+              DEFAULT: '#0d9488',
+              light: '#14b8a6',
+              dark: '#0f766e',
+              soft: '#e6f6f4'
+            },
+            surface: '#f3f6fa'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- KaTeX CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #f3f6fa;
+      color: #1e293b;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Clean scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #e8eff7; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+    /* KaTeX refinement */
+    .katex { font-size: 1.04em; }
+    .slide-content .katex { font-size: 1.12em; }
+    .katex-display { margin: 0.6em 0; overflow-x: auto; overflow-y: hidden; }
+
+    /* Soft card styling (no harsh outer page frame) */
+    .card {
+      background: #ffffff;
+      border-radius: 1rem;
+      box-shadow: 0 2px 10px -2px rgba(30, 58, 95, 0.07), 0 1px 3px rgba(30, 58, 95, 0.04);
+      border: 1px solid #e2e8f0;
+    }
+    .card-hover {
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .card-hover:hover {
+      box-shadow: 0 8px 24px -6px rgba(30, 58, 95, 0.12);
+    }
+
+    /* Smooth accordion/solution reveal */
+    .solution-box {
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f7f6 100%);
+      border-left: 4px solid #0d9488;
+      border-radius: 0.75rem;
+    }
+
+    /* Chart tooltip */
+    #chartTooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      background: #1e3a5f;
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translate(-50%, -115%);
+      transition: opacity 0.12s ease;
+      white-space: nowrap;
+    }
+
+    /* Presentation 16:9 stage */
+    .slide-stage {
+      aspect-ratio: 16 / 9;
+      max-height: 76vh;
+      width: 100%;
+    }
+    @media (max-width: 768px) {
+      .slide-stage {
+        aspect-ratio: auto;
+        min-height: 440px;
+        max-height: none;
+      }
+    }
+    :fullscreen .slide-stage {
+      aspect-ratio: auto;
+      height: calc(100vh - 90px);
+      max-height: none;
+      border-radius: 0;
+    }
+
+    /* Pulse indicator for timer */
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    .pulse-soft { animation: softPulse 1.6s infinite; }
+
+    /* Print tweak */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       HEADER GỌN ĐẸP
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <!-- Brand / Title -->
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navy to-tealbrand text-white flex items-center justify-center font-extrabold text-lg shadow-sm shrink-0">
+            8
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-lg sm:text-xl font-extrabold text-navy tracking-tight leading-tight truncate">
+              ÔN TẬP TOÁN 8 — ĐỀ 8
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-500 truncate">
+              Trường THCS Tân Xuân • Hệ thống Bài giảng, Luyện tập, Làm bài &amp; Trình chiếu
+            </p>
+          </div>
+        </div>
+        <!-- Mobile settings button -->
+        <button onclick="openTeacherModal()" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy text-xs font-semibold transition shrink-0" title="Cài đặt GV">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          GV
+        </button>
+      </div>
+
+      <!-- 4 Mode Buttons + Teacher Settings -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-0.5 lg:pb-0">
+        <nav class="flex items-center bg-slate-100 p-1 rounded-2xl gap-1 shrink-0" aria-label="Chế độ học tập">
+          <button data-mode="lecture" onclick="switchMode('lecture')" class="mode-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+            <span>📘</span><span>Bài giảng</span>
+          </button>
+          <button data-mode="practice" onclick="switchMode('practice')" class="mode-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+            <span>✏️</span><span>Luyện tập</span>
+          </button>
+          <button data-mode="exam" onclick="switchMode('exam')" class="mode-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+            <span>⏱️</span><span>Làm bài</span>
+          </button>
+          <button data-mode="slides" onclick="switchMode('slides')" class="mode-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+            <span>📺</span><span>Trình chiếu</span>
+          </button>
+        </nav>
+
+        <button onclick="openTeacherModal()" class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-navy-soft hover:bg-navy text-navy hover:text-white text-sm font-semibold transition shrink-0" title="Cài đặt Giáo viên">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span>Cài đặt GV</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN LAYOUT (SIDEBAR MỤC LỤC + CONTENT)
+       ========================================================= -->
+  <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 flex flex-col lg:flex-row gap-6">
+
+    <!-- MỤC LỤC (TOC) -->
+    <aside id="tocWrapper" class="lg:w-64 shrink-0 no-print">
+      <!-- Mobile toggle -->
+      <button onclick="toggleMobileToc()" class="lg:hidden w-full card px-4 py-3 flex items-center justify-between text-navy font-bold text-sm mb-2">
+        <span class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-tealbrand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+          Mục lục nhanh (14 câu)
+        </span>
+        <svg id="mobileTocChevron" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </button>
+
+      <div id="tocPanel" class="hidden lg:block card p-4 lg:sticky lg:top-24">
+        <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
+          <h2 class="text-sm font-extrabold uppercase tracking-wider text-navy">Mục lục</h2>
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-tealbrand-soft text-tealbrand-dark">Đề 8</span>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Phần I -->
+          <div>
+            <p class="text-xs font-bold text-slate-400 uppercase tracking-wide mb-2">Phần I. Trắc nghiệm</p>
+            <div id="tocPart1" class="grid grid-cols-5 lg:grid-cols-3 gap-1.5"></div>
+          </div>
+
+          <!-- Phần II -->
+          <div>
+            <p class="text-xs font-bold text-slate-400 uppercase tracking-wide mb-2">Phần II. Tự luận</p>
+            <div id="tocPart2" class="grid grid-cols-5 lg:grid-cols-3 gap-1.5"></div>
+          </div>
+
+          <!-- Note về câu 13 & 15 -->
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5 text-[11px] text-slate-500 leading-relaxed">
+            <span class="font-semibold text-navy">Lưu ý:</span> Đề gốc PDF bỏ qua đánh số Câu 13 và Câu 15.
+          </div>
+
+          <!-- Offline KaTeX notice (hidden unless needed) -->
+          <div id="katexFallbackNotice" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-2.5 text-[11px] text-amber-800">
+            Đang ở chế độ hiển thị công thức dự phòng (không tải được KaTeX CDN).
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CONTENT AREA -->
+    <main id="appContent" class="flex-1 min-w-0 space-y-5"></main>
+  </div>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="mt-auto py-5 text-center text-xs text-slate-400 border-t border-slate-200/70 bg-white/60 no-print">
+    <p>Ôn tập Toán 8 — Đề 8 • Trường THCS Tân Xuân</p>
+    <p class="mt-1 font-medium text-slate-500">Thiết kế bởi VD</p>
+  </footer>
+
+  <!-- Tooltip cho biểu đồ cột -->
+  <div id="chartTooltip"></div>
+
+  <!-- Toast thông báo (thay thế alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[100] hidden max-w-sm bg-navy text-white px-4 py-3 rounded-xl shadow-xl text-sm font-medium flex items-center gap-2.5">
+    <span id="toastIcon">✅</span>
+    <span id="toastMsg">Đã lưu!</span>
+  </div>
+
+  <!-- =========================================================
+       MODAL CÀI ĐẶT GIÁO VIÊN
+       ========================================================= -->
+  <div id="teacherModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 bg-navy text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-bold">Cài đặt Giáo viên</h3>
+          <p class="text-xs text-slate-200">Quản lý đáp án Câu 5, kết nối Google Sheets &amp; lịch sử bài nộp</p>
+        </div>
+        <button onclick="closeTeacherModal()" class="w-8 h-8 rounded-lg hover:bg-white/15 flex items-center justify-center transition text-xl leading-none">&times;</button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 overflow-y-auto space-y-6 text-sm">
+        <!-- 1. Đáp án Câu 5 -->
+        <section class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h4 class="font-bold text-amber-900">1. Đáp án đúng cho Câu 5 (Đường trung bình)</h4>
+              <p class="text-xs text-amber-800 mt-0.5">Đối chiếu Hình 1 – Hình 4 trong file PDF gốc rồi chọn tạm đáp án đúng để hệ thống chấm điểm tự động.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-amber-300 cursor-pointer">
+              <input type="radio" name="q5Ans" value="" class="accent-tealbrand" /> <span class="text-xs font-semibold">Chưa chấm</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-amber-300 cursor-pointer">
+              <input type="radio" name="q5Ans" value="A" class="accent-tealbrand" /> <span class="text-xs font-semibold">A. Hình 1</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-amber-300 cursor-pointer">
+              <input type="radio" name="q5Ans" value="B" class="accent-tealbrand" /> <span class="text-xs font-semibold">B. Hình 2</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-amber-300 cursor-pointer">
+              <input type="radio" name="q5Ans" value="C" class="accent-tealbrand" /> <span class="text-xs font-semibold">C. Hình 3</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-amber-300 cursor-pointer">
+              <input type="radio" name="q5Ans" value="D" class="accent-tealbrand" /> <span class="text-xs font-semibold">D. Hình 4</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- 2. Google Sheets Web App URL -->
+        <section class="space-y-2.5">
+          <h4 class="font-bold text-navy">2. Kết nối Google Sheets (nhận điểm tự động)</h4>
+          <p class="text-xs text-slate-500">Dán URL Web App sau khi triển khai Google Apps Script (quyền truy cập: <em>Anyone / Bất kỳ ai</em>).</p>
+          <input id="sheetUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-tealbrand focus:ring-2 focus:ring-tealbrand/20 outline-none text-xs sm:text-sm" />
+          <div class="flex flex-wrap gap-2">
+            <button onclick="saveTeacherSettings()" class="px-4 py-2 rounded-xl bg-tealbrand hover:bg-tealbrand-dark text-white font-semibold text-xs sm:text-sm transition">
+              Lưu cài đặt
+            </button>
+            <button onclick="toggleGasCode()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy font-semibold text-xs sm:text-sm transition">
+              Xem mã Google Apps Script
+            </button>
+          </div>
+
+          <div id="gasCodeBox" class="hidden mt-2 bg-slate-900 text-slate-100 rounded-xl p-3.5 text-xs overflow-x-auto relative">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-teal-300 font-semibold">Code.gs (dán vào Extensions → Apps Script)</span>
+              <button onclick="copyGasCode()" class="px-2.5 py-1 rounded-lg bg-tealbrand hover:bg-tealbrand-light text-white font-semibold text-[11px]">Copy mã</button>
+            </div>
+<pre id="gasCodePre" class="leading-relaxed">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(['Thời gian', 'Họ và tên', 'Lớp', 'Điểm', 'Số câu đúng', 'Tổng câu chấm', 'Thời gian làm', 'Chi tiết']);
+  }
+  var data = JSON.parse(e.postData.contents);
+  sheet.appendRow([
+    data.timestamp,
+    data.name,
+    data.className,
+    data.score,
+    data.correctCount,
+    data.totalGradable,
+    data.duration,
+    JSON.stringify(data.answers)
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({ status: 'ok' }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+          </div>
+        </section>
+
+        <!-- 3. Lịch sử bài nộp (localStorage) -->
+        <section class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h4 class="font-bold text-navy">3. Lịch sử bài nộp trên máy này (<span id="subCount">0</span>)</h4>
+            <div class="flex gap-2">
+              <button onclick="exportSubmissionsCSV()" class="px-3 py-1.5 rounded-lg bg-navy text-white hover:bg-navy-light text-xs font-semibold transition">Xuất CSV</button>
+              <button onclick="clearSubmissions()" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 text-xs font-semibold transition">Xóa lịch sử</button>
+            </div>
+          </div>
+          <div id="submissionsList" class="border border-slate-200 rounded-xl overflow-hidden text-xs"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT LOGIC
+       ========================================================= -->
+  <script>
+    /* =======================================================
+       CẤU HÌNH MẶC ĐỊNH (Giáo viên có thể sửa trực tiếp ở đây
+       hoặc dán trong nút "Cài đặt GV")
+       ======================================================= */
+    const DEFAULT_SHEET_WEBAPP_URL = "";
+    const STORAGE_KEYS = {
+      settings: "toan8_de8_settings_v1",
+      submissions: "toan8_de8_submissions_v1",
+      practice: "toan8_de8_practice_v1"
+    };
+
+    /* State ứng dụng */
+    const state = {
+      mode: "lecture", // lecture | practice | exam | slides
+      currentSlide: 0,
+      slideShowSol: false,
+      lectureSolOpen: {}, // { qId: bool }
+      chartVisible: true,
+      auxLineQ14: true, // Đường phụ câu b hình 14
+      settings: {
+        sheetUrl: DEFAULT_SHEET_WEBAPP_URL,
+        q5Answer: "" // "" = chưa set
+      },
+      practice: {
+        mcq: {},       // { 1: 'D', ... }
+        short: {},     // { '6b': '2', ... }
+        done: {},      // { '6a': true, ... }
+        hints: {},     // { '6a': true, ... }
+        solOpen: {}    // { '6a': true, ... }
+      },
+      exam: {
+        name: "",
+        className: "",
+        timeLeft: 45 * 60, // 45 phút
+        timerRunning: false,
+        timerInterval: null,
+        submitted: false,
+        result: null,
+        answers: {
+          mcq: {},
+          short: {},
+          essay: {}
+        }
+      }
+    };
+
+    /* =======================================================
+       SVG HÌNH HỌC & BIỂU ĐỒ CHUẨN XÁC
+       ======================================================= */
+    function svgQ12a() {
+      return `
+      <svg viewBox="0 0 330 230" class="w-full max-w-sm mx-auto block" role="img" aria-label="Hình a Câu 12: Tam giác MNP có tia phân giác MD">
+        <!-- Mũi tên kích thước x trên NP -->
+        <line x1="45" y1="36" x2="285" y2="36" stroke="#0d9488" stroke-width="1.8" />
+        <polygon points="45,36 54,31.5 54,40.5" fill="#0d9488" />
+        <polygon points="285,36 276,31.5 276,40.5" fill="#0d9488" />
+        <line x1="45" y1="45" x2="45" y2="59" stroke="#94a3b8" stroke-dasharray="3,2" stroke-width="1.2" />
+        <line x1="285" y1="45" x2="285" y2="59" stroke="#94a3b8" stroke-dasharray="3,2" stroke-width="1.2" />
+        <text x="165" y="27" text-anchor="middle" fill="#0f766e" font-weight="700" font-size="16" font-style="italic">x</text>
+
+        <!-- Tam giác MNP -->
+        <polygon points="135,195 45,65 285,65" fill="#f8fafc" stroke="#1e3a5f" stroke-width="2.4" stroke-linejoin="round" />
+        <!-- Tia phân giác MD -->
+        <line x1="135" y1="195" x2="141" y2="65" stroke="#0d9488" stroke-width="2.2" />
+
+        <!-- 2 cung góc bằng nhau tại M với gạch chéo -->
+        <!-- NMD -->
+        <path d="M 118.4,171 A 29,29 0 0,1 136.3,166" fill="none" stroke="#1e3a5f" stroke-width="1.6" />
+        <line x1="125" y1="163" x2="128" y2="172" stroke="#1e3a5f" stroke-width="1.5" />
+        <!-- DMP -->
+        <path d="M 136.6,160 A 35,35 0 0,1 161.4,172.2" fill="none" stroke="#1e3a5f" stroke-width="1.6" />
+        <line x1="149" y1="158.5" x2="152.5" y2="167.5" stroke="#1e3a5f" stroke-width="1.5" />
+
+        <!-- Điểm -->
+        <circle cx="135" cy="195" r="3" fill="#1e3a5f" />
+        <circle cx="45" cy="65" r="3" fill="#1e3a5f" />
+        <circle cx="285" cy="65" r="3" fill="#1e3a5f" />
+        <circle cx="141" cy="65" r="3" fill="#0d9488" />
+
+        <!-- Nhãn đỉnh -->
+        <text x="135" y="216" text-anchor="middle" fill="#1e3a5f" font-weight="700" font-size="16" font-style="italic">M</text>
+        <text x="27" y="70" text-anchor="middle" fill="#1e3a5f" font-weight="700" font-size="16" font-style="italic">N</text>
+        <text x="303" y="70" text-anchor="middle" fill="#1e3a5f" font-weight="700" font-size="16" font-style="italic">P</text>
+        <text x="141" y="55" text-anchor="middle" fill="#0d9488" font-weight="700" font-size="16" font-style="italic">D</text>
+
+        <!-- Nhãn độ dài -->
+        <text x="72" y="140" text-anchor="middle" fill="#1e293b" font-weight="700" font-size="15">6</text>
+        <text x="224" y="142" text-anchor="middle" fill="#1e293b" font-weight="700" font-size="15">9</text>
+        <text x="93" y="84" text-anchor="middle" fill="#1e293b" font-weight="700" font-size="15">4</text>
+      </svg>`;
+    }
+
+    function svgQ12b() {
+      return `
+      <svg viewBox="0 0 330 250" class="w-full max-w-sm mx-auto block" role="img" aria-label="Hình b Câu 12: Tam giác ABC có MN song song BC">
+        <!-- Mũi tên kích thước 12 song song bên trái AB -->
+        <line x1="126" y1="22" x2="26" y2="202" stroke="#0d9488" stroke-width="1.8" />
+        <polygon points="126,22 117.5,27.5 125,31.7" fill="#0d9488" />
+        <polygon points="26,202 34.5,196.5 27,192.3" fill="#0d9488" />
+        <line x1="132" y1="25" x2="145" y2="32" stroke="#94a3b8" stroke-dasharray="3,2" stroke-width="1.2" />
+        <line x1="32" y1="205" x2="45" y2="212" stroke="#94a3b8" stroke-dasharray="3,2" stroke-width="1.2" />
+        <text x="62" y="108" text-anchor="middle" fill="#0f766e" font-weight="700" font-size="15">12</text>
+
+        <!-- Tam giác ABC -->
+        <polygon points="150,35 50,215 280,215" fill="#f8fafc" stroke="#1e3a5f" stroke-width="2.4" stroke-linejoin="round" />
+        <!-- Đoạn MN // BC -->
+        <line x1="116.7" y1="95" x2="193.3" y2="95" stroke="#0d9488" stroke-width="2.3" />
+
+        <!-- Điểm -->
+        <circle cx="150" cy="35" r="3" fill="#1e3a5f" />
+        <circle cx="50" cy="215" r="3" fill="#1e3a5f" />
+        <circle cx="280" cy="215" r="3" fill="#1e3a5f" />
+        <circle cx="116.7" cy="95" r="3" fill="#0d9488" />
+        <circle cx="193.3" cy="95" r="3" fill="#0d9488" />
+
+        <!-- Nhãn đỉnh -->
+        <text x="150" y="23" text-anchor="middle" fill="#1e3a5f" font-weight="700" font-size="16" font-style="italic">A</text>
+        <text x="34" y="227" text-anchor="middle" fill="#1e3a5f" font-weight="700" font-size="16" font-style="italic">B</text>
+        <text x="296" y="227" text-anchor="middle" fill="#1e3a5f" font-weight="700" font-size="16" font-style="italic">C</text>
+        <text x="98" y="96" text-anchor="middle" fill="#0d9488" font-weight="700" font-size="15" font-style="italic">M</text>
+        <text x="211" y="96" text-anchor="middle" fill="#0d9488" font-weight="700" font-size="15" font-style="italic">N</text>
+
+        <!-- Nhãn độ dài -->
+        <text x="122" y="64" text-anchor="middle" fill="#1e293b" font-weight="700" font-size="14">4</text>
+        <text x="186" y="64" text-anchor="middle" fill="#0f766e" font-weight="700" font-size="15" font-style="italic">x</text>
+        <text x="255" y="160" text-anchor="middle" fill="#1e293b" font-weight="700" font-size="14">10</text>
+
+        <!-- Chú thích MN // BC -->
+        <text x="165" y="240" text-anchor="middle" fill="#475569" font-weight="600" font-size="14">MN ∥ BC</text>
+      </svg>`;
+    }
+
+    function svgQ14(showAux = true) {
+      return `
+      <svg viewBox="0 0 330 250" class="w-full max-w-md mx-auto block" role="img" aria-label="Hình Câu 14: Tam giác ABC vuông tại A, AECH là hình chữ nhật, AEHF là hình bình hành">
+        <!-- Tô màu rất nhạt cho hình chữ nhật AECH -->
+        <polygon points="205,110 270,110 270,210 205,210" fill="rgba(30, 58, 95, 0.06)" />
+
+        <!-- Đường phụ câu b: AF (nét đứt xanh ngọc) -->
+        ${showAux ? `
+          <polygon points="205,110 270,110 205,210 140,210" fill="rgba(13, 148, 136, 0.06)" />
+          <line x1="205" y1="110" x2="140" y2="210" stroke="#0d9488" stroke-width="2" stroke-dasharray="6,4" />
+        ` : ''}
+
+        <!-- Tam giác ABC -->
+        <polygon points="50,210 270,210 205,110" fill="none" stroke="#1e3a5f" stroke-width="2.4" stroke-linejoin="round" />
+
+        <!-- Đường cao AH -->
+        <line x1="205" y1="110" x2="205" y2="210" stroke="#1e3a5f" stroke-width="2" />
+
+        <!-- Các cạnh hình chữ nhật AECH & đường chéo HE -->
+        <line x1="205" y1="110" x2="270" y2="110" stroke="#1e3a5f" stroke-width="2" />
+        <line x1="270" y1="110" x2="270" y2="210" stroke="#1e3a5f" stroke-width="2" />
+        <line x1="205" y1="210" x2="270" y2="110" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4,3" />
+
+        <!-- Ký hiệu góc vuông tại H (AHB/AHC) -->
+        <polyline points="205,199 216,199 216,210" fill="none" stroke="#1e3a5f" stroke-width="1.5" />
+
+        <!-- Ký hiệu góc vuông tại A (BAC) -->
+        <polyline points="196,116 202,125 211,119" fill="none" stroke="#1e3a5f" stroke-width="1.5" />
+
+        <!-- Vạch bằng nhau OA = OC (1 vạch) -->
+        <line x1="216.5" y1="138" x2="225.5" y2="132" stroke="#1e3a5f" stroke-width="1.6" />
+        <line x1="249.5" y1="188" x2="258.5" y2="182" stroke="#1e3a5f" stroke-width="1.6" />
+
+        <!-- Vạch bằng nhau OH = OE (2 vạch) -->
+        <line x1="217" y1="181" x2="226" y2="187" stroke="#64748b" stroke-width="1.5" />
+        <line x1="220" y1="176" x2="229" y2="182" stroke="#64748b" stroke-width="1.5" />
+        <line x1="248" y1="134" x2="257" y2="140" stroke="#64748b" stroke-width="1.5" />
+        <line x1="251" y1="129" x2="260" y2="135" stroke="#64748b" stroke-width="1.5" />
+
+        <!-- Vạch bằng nhau HF = HC (tròn nhỏ) -->
+        ${showAux ? `
+          <circle cx="172.5" cy="210" r="3" fill="#fff" stroke="#0d9488" stroke-width="1.7" />
+          <circle cx="237.5" cy="210" r="3" fill="#fff" stroke="#0d9488" stroke-width="1.7" />
+        ` : ''}
+
+        <!-- Điểm -->
+        <circle cx="50" cy="210" r="3.2" fill="#1e3a5f" />
+        <circle cx="270" cy="210" r="3.2" fill="#1e3a5f" />
+        <circle cx="205" cy="210" r="3.2" fill="#1e3a5f" />
+        <circle cx="205" cy="110" r="3.2" fill="#1e3a5f" />
+        <circle cx="237.5" cy="160" r="3.2" fill="#0d9488" />
+        <circle cx="270" cy="110" r="3.2" fill="#1e3a5f" />
+        ${showAux ? `<circle cx="140" cy="210" r="3.2" fill="#0d9488" />` : ''}
+
+        <!-- Nhãn đỉnh -->
+        <text x="36" y="216" text-anchor="middle" fill="#1e3a5f" font-weight="700" font-size="15" font-style="italic">B</text>
+        <text x="285" y="216" text-anchor="middle" fill="#1e3a5f" font-weight="700" font-size="15" font-style="italic">C</text>
+        <text x="205" y="232" text-anchor="middle" fill="#1e3a5f" font-weight="700" font-size="15" font-style="italic">H</text>
+        <text x="202" y="96" text-anchor="middle" fill="#1e3a5f" font-weight="700" font-size="15" font-style="italic">A</text>
+        <text x="252" y="164" text-anchor="middle" fill="#0d9488" font-weight="700" font-size="14" font-style="italic">O</text>
+        <text x="285" y="109" text-anchor="middle" fill="#1e3a5f" font-weight="700" font-size="15" font-style="italic">E</text>
+        ${showAux ? `<text x="140" y="232" text-anchor="middle" fill="#0d9488" font-weight="700" font-size="15" font-style="italic">F</text>` : ''}
+      </svg>`;
+    }
+
+    const CHART_DATA = [
+      { group: "Tổ 1", tree: "Cây bàng", count: 8, color: "#1e3a5f" },
+      { group: "Tổ 2", tree: "Cây phượng", count: 12, color: "#2b5b84" },
+      { group: "Tổ 3", tree: "Cây hoa giấy", count: 16, color: "#0d9488" },
+      { group: "Tổ 4", tree: "Cây bằng lăng", count: 10, color: "#14b8a6" },
+      { group: "Tổ 5", tree: "Cây hoa sứ", count: 14, color: "#0f766e" }
+    ];
+
+    function svgBarChart() {
+      const W = 540, H = 290;
+      const padL = 50, padR = 25, padT = 35, padB = 64;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const maxVal = 18;
+      const total = 60;
+
+      let grid = "";
+      for (let v = 0; v <= maxVal; v += 2) {
+        const y = padT + plotH - (v / maxVal) * plotH;
+        grid += `
+          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${v === 0 ? '#64748b' : '#e2e8f0'}" stroke-width="${v === 0 ? 1.6 : 1}" />
+          <text x="${padL - 10}" y="${y + 4}" text-anchor="end" fill="#64748b" font-size="11" font-weight="500">${v}</text>
+        `;
+      }
+
+      const barSlot = plotW / CHART_DATA.length;
+      const barW = Math.min(54, barSlot * 0.58);
+      let bars = "";
+      CHART_DATA.forEach((d, idx) => {
+        const x = padL + idx * barSlot + (barSlot - barW) / 2;
+        const h = (d.count / maxVal) * plotH;
+        const y = padT + plotH - h;
+        const pct = ((d.count / total) * 100).toFixed(1);
+        const label = `${d.group} – ${d.tree}: ${d.count} cây (chiếm ${pct}%)`;
+        bars += `
+          <g class="cursor-pointer transition-opacity hover:opacity-85"
+             onmouseenter="showChartTip(event, '${label}')"
+             onmousemove="moveChartTip(event)"
+             onmouseleave="hideChartTip()">
+            <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="6" ry="6" fill="${d.color}" />
+            <text x="${x + barW / 2}" y="${y - 7}" text-anchor="middle" fill="#1e3a5f" font-size="12.5" font-weight="800">${d.count}</text>
+            <text x="${x + barW / 2}" y="${padT + plotH + 20}" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">${d.group}</text>
+            <text x="${x + barW / 2}" y="${padT + plotH + 37}" text-anchor="middle" fill="#64748b" font-size="10.5">${d.tree}</text>
+          </g>
+        `;
+      });
+
+      return `
+      <svg viewBox="0 0 ${W} ${H}" class="w-full max-w-2xl mx-auto block select-none" role="img" aria-label="Biểu đồ cột số cây xanh trồng được của các tổ lớp 8A">
+        <text x="${W / 2}" y="18" text-anchor="middle" fill="#1e3a5f" font-size="13.5" font-weight="800">BIỂU ĐỒ SỐ CÂY XANH TRỒNG ĐƯỢC CỦA LỚP 8A</text>
+        <text x="15" y="${padT + plotH / 2}" text-anchor="middle" fill="#64748b" font-size="11" font-weight="600" transform="rotate(-90 15 ${padT + plotH / 2})">Số cây</text>
+        ${grid}
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#64748b" stroke-width="1.6" />
+        ${bars}
+      </svg>`;
+    }
+
+    function showChartTip(e, text) {
+      const tip = document.getElementById("chartTooltip");
+      tip.textContent = text;
+      tip.style.opacity = "1";
+      moveChartTip(e);
+    }
+    function moveChartTip(e) {
+      const tip = document.getElementById("chartTooltip");
+      tip.style.left = e.clientX + "px";
+      tip.style.top = e.clientY + "px";
+    }
+    function hideChartTip() {
+      document.getElementById("chartTooltip").style.opacity = "0";
+    }
+
+    /* =======================================================
+       DỮ LIỆU ĐỀ 8 (CHÍNH XÁC 100%, DÙNG String.raw CHO LaTeX)
+       ======================================================= */
+    const MCQ_QUESTIONS = [
+      {
+        id: 1,
+        label: "Câu 1",
+        prompt: String.raw`Trong các biểu thức sau, biểu thức nào là đơn thức?`,
+        options: [
+          { key: "A", text: String.raw`$5x^2 - 3y$` },
+          { key: "B", text: String.raw`$\frac{4y}{x+2}$` },
+          { key: "C", text: String.raw`$3x\sqrt{y}$` },
+          { key: "D", text: String.raw`$-\sqrt{7}xy^3$` }
+        ],
+        answer: "D",
+        explain: String.raw`$- \sqrt{7}$ là hằng số thực, $x$ và $y$ có số mũ nguyên dương nên $-\sqrt{7}xy^3$ là đơn thức. A là đa thức gồm hai hạng tử; B chứa biến $x$ ở mẫu; C chứa biến $y$ trong dấu căn.`,
+        note: "Đã chỉnh lỗi tách dòng/OCR ở phương án B và C từ file PDF gốc."
+      },
+      {
+        id: 2,
+        label: "Câu 2",
+        prompt: String.raw`Kết quả của phép tính $(12x^3y^2 - 8x^2y + 2xy):(4xy)$ là:`,
+        options: [
+          { key: "A", text: String.raw`$3x^2y - 2x + \frac{1}{2}$` },
+          { key: "B", text: String.raw`$3x^2y + 2x + \frac{1}{2}$` },
+          { key: "C", text: String.raw`$3x^2y - 2x + 2$` },
+          { key: "D", text: String.raw`$3x^2y^2 - 2x + \frac{1}{2}$` }
+        ],
+        answer: "A",
+        explain: String.raw`$\frac{12x^3y^2}{4xy} - \frac{8x^2y}{4xy} + \frac{2xy}{4xy} = 3x^2y - 2x + \frac{1}{2}$.`
+      },
+      {
+        id: 3,
+        label: "Câu 3",
+        prompt: String.raw`Trong các khẳng định sau, khẳng định nào đúng?`,
+        options: [
+          { key: "A", text: String.raw`Tứ giác có hai cạnh đối bằng nhau là hình thang cân.` },
+          { key: "B", text: String.raw`Hình thang có hai cạnh bên bằng nhau là hình thang cân.` },
+          { key: "C", text: String.raw`Hình thang có hai góc kề một đáy bằng nhau là hình thang cân.` },
+          { key: "D", text: String.raw`Hình thang cân có hai đường chéo vuông góc với nhau.` }
+        ],
+        answer: "C",
+        explain: String.raw`Đây là dấu hiệu nhận biết hình thang cân. (A và B có thể là hình bình hành; D sai vì hình thang cân có hai đường chéo bằng nhau, không nhất thiết vuông góc).`
+      },
+      {
+        id: 4,
+        label: "Câu 4",
+        prompt: String.raw`Trong các khẳng định sau về tứ giác lồi $ABCD$, khẳng định nào đúng?`,
+        options: [
+          { key: "A", text: String.raw`Bốn góc của tứ giác $ABCD$ đều là góc tù.` },
+          { key: "B", text: String.raw`Tứ giác $ABCD$ có tổng số đo bốn góc bằng $360^\circ$.` },
+          { key: "C", text: String.raw`Hai đường chéo $AC$ và $BD$ của tứ giác $ABCD$ không cắt nhau.` },
+          { key: "D", text: String.raw`Tứ giác $ABCD$ luôn nằm về hai phía của đường thẳng chứa bất kì cạnh nào của nó.` }
+        ],
+        answer: "B",
+        explain: String.raw`Định lí tổng các góc của tứ giác bằng $360^\circ$. (A sai vì tổng 4 góc tù $> 360^\circ$; C sai vì 2 đường chéo cắt nhau bên trong tứ giác lồi; D sai vì tứ giác lồi nằm về <em>một</em> phía của đường thẳng chứa bất kì cạnh nào).`
+      },
+      {
+        id: 5,
+        label: "Câu 5",
+        isMissingImage: true,
+        prompt: String.raw`Cho các hình vẽ: Hình 1, Hình 2, Hình 3, Hình 4. Đoạn thẳng $MN$ là đường trung bình của tam giác $ABC$ trong hình vẽ nào?`,
+        options: [
+          { key: "A", text: "Hình 1" },
+          { key: "B", text: "Hình 2" },
+          { key: "C", text: "Hình 3" },
+          { key: "D", text: "Hình 4" }
+        ],
+        explain: String.raw`Đường trung bình của tam giác là đoạn thẳng nối <strong>trung điểm</strong> hai cạnh của tam giác ($MA = MB$ và $NA = NC$).`
+      }
+    ];
+
+    /* Các câu tự luận tự chấm ngắn trong Luyện tập & Làm bài */
+    const SHORT_CHECKS = [
+      { id: "6b", label: "Câu 6b", placeholder: "Nhập số (VD: 2)", accept: ["2"], type: "text", title: String.raw`Giá trị của $3xy^2 - x^3 + 4$ tại $x=2, y=-1$` },
+      { id: "7a", label: "Câu 7a", options: ["Là hằng đẳng thức", "Không phải hằng đẳng thức"], accept: ["Là hằng đẳng thức"], type: "select", title: String.raw`$y(y-3) = y^2 - 3y$` },
+      { id: "7b", label: "Câu 7b", options: ["Là hằng đẳng thức", "Không phải hằng đẳng thức"], accept: ["Không phải hằng đẳng thức"], type: "select", title: String.raw`$3y - 2 = y + 6$` },
+      { id: "9a", label: "Câu 9a", placeholder: "VD: 0 và -9", accept: ["0;-9", "-9;0", "0,-9", "-9,0", "0 và -9", "-9 và 0", "0 va -9", "-9 va 0"], type: "text", title: String.raw`Nghiệm của $x^2 + 9x = 0$` },
+      { id: "9b", label: "Câu 9b", placeholder: "Nhập số", accept: ["4"], type: "text", title: String.raw`Giá trị rút gọn của biểu thức` },
+      { id: "11", label: "Câu 11", placeholder: "Nhập số đo độ (VD: 50)", accept: ["50", "50°", "50 độ"], type: "text", title: String.raw`Số đo $x$ (độ)` },
+      { id: "12a", label: "Câu 12a", placeholder: "Nhập x", accept: ["10"], type: "text", title: String.raw`Giá trị $x$ ở Hình a` },
+      { id: "12b", label: "Câu 12b", placeholder: "Nhập x", accept: ["5"], type: "text", title: String.raw`Giá trị $x$ ở Hình b` },
+      { id: "16a", label: "Câu 16a", options: ["Số liệu rời rạc", "Số liệu liên tục"], accept: ["Số liệu rời rạc"], type: "select", title: String.raw`Loại số liệu về số cây xanh` }
+    ];
+
+    const ESSAY_QUESTIONS = [
+      {
+        id: 6,
+        label: "Câu 6",
+        prompt: String.raw`
+          <p class="mb-2"><strong>a)</strong> Cho hai đa thức $M = 4xy^2 - 3xy + 5$ và $N = 2xy^2 + 5xy - 9$. Tính $M+N$ và $M-N$.</p>
+          <p><strong>b)</strong> Tính giá trị của biểu thức $3xy^2 - x^3 + 4$ tại $x=2$; $y=-1$.</p>`,
+        hint: String.raw`Nhóm các hạng tử đồng dạng cùng phần biến $xy^2$, $xy$ và hạng tử tự do. Khi tính $M - N$ nhớ đổi dấu tất cả các hạng tử của $N$.`,
+        solution: String.raw`
+          <p class="mb-2"><strong>a)</strong></p>
+          <p class="mb-1">$$M + N = (4xy^2 - 3xy + 5) + (2xy^2 + 5xy - 9) = (4+2)xy^2 + (-3+5)xy + (5-9) = 6xy^2 + 2xy - 4.$$</p>
+          <p class="mb-3">$$M - N = (4xy^2 - 3xy + 5) - (2xy^2 + 5xy - 9) = (4-2)xy^2 + (-3-5)xy + (5+9) = 2xy^2 - 8xy + 14.$$</p>
+          <p><strong>b)</strong> Thay $x = 2$ và $y = -1$ vào biểu thức:</p>
+          <p>$$3 \cdot 2 \cdot (-1)^2 - 2^3 + 4 = 3 \cdot 2 \cdot 1 - 8 + 4 = 6 - 8 + 4 = 2.$$</p>`,
+        shortIds: ["6b"]
+      },
+      {
+        id: 7,
+        label: "Câu 7",
+        prompt: String.raw`
+          <p class="mb-1">Đẳng thức nào sau đây là hằng đẳng thức?</p>
+          <p class="mb-1"><strong>a)</strong> $y(y-3) = y^2 - 3y$</p>
+          <p><strong>b)</strong> $3y - 2 = y + 6$</p>`,
+        hint: String.raw`Hằng đẳng thức đúng với <em>mọi</em> giá trị của biến. Hãy khai triển vế trái của a) và thử thay $y = 0$ vào b).`,
+        solution: String.raw`
+          <p class="mb-2"><strong>a)</strong> $y(y-3) = y^2 - 3y$: <strong>Là hằng đẳng thức</strong> vì khai triển vế trái ta được $y^2 - 3y = \text{VP}$, luôn đúng với mọi giá trị của $y$.</p>
+          <p><strong>b)</strong> $3y - 2 = y + 6$: <strong>Không phải hằng đẳng thức</strong> vì chỉ đúng khi $y = 4$ (ví dụ thay $y = 0$ được $-2 \ne 6$).</p>`,
+        shortIds: ["7a", "7b"]
+      },
+      {
+        id: 8,
+        label: "Câu 8",
+        prompt: String.raw`
+          <p class="mb-2">Viết các biểu thức sau thành đa thức:</p>
+          <div class="grid sm:grid-cols-2 gap-2">
+            <div><strong>a)</strong> $(x-6)(x+6)$</div>
+            <div><strong>b)</strong> $(3x+2y)^2$</div>
+            <div><strong>c)</strong> $(2x-5y)^2$</div>
+            <div><strong>d)</strong> $(2x+y)^3$</div>
+            <div class="sm:col-span-2"><strong>e)</strong> $\left(\frac{1}{2}x - 1\right)^3$</div>
+          </div>`,
+        hint: String.raw`Vận dụng 7 hằng đẳng thức đáng nhớ: $A^2-B^2$, $(A\pm B)^2$, $(A\pm B)^3$.`,
+        solution: String.raw`
+          <ul class="space-y-2 list-none">
+            <li><strong>a)</strong> $(x-6)(x+6) = x^2 - 36$</li>
+            <li><strong>b)</strong> $(3x+2y)^2 = (3x)^2 + 2\cdot 3x\cdot 2y + (2y)^2 = 9x^2 + 12xy + 4y^2$</li>
+            <li><strong>c)</strong> $(2x-5y)^2 = (2x)^2 - 2\cdot 2x\cdot 5y + (5y)^2 = 4x^2 - 20xy + 25y^2$</li>
+            <li><strong>d)</strong> $(2x+y)^3 = (2x)^3 + 3(2x)^2y + 3(2x)y^2 + y^3 = 8x^3 + 12x^2y + 6xy^2 + y^3$</li>
+            <li><strong>e)</strong> $\left(\frac{1}{2}x - 1\right)^3 = \frac{1}{8}x^3 - 3\cdot\frac{1}{4}x^2\cdot 1 + 3\cdot\frac{1}{2}x\cdot 1^2 - 1 = \frac{1}{8}x^3 - \frac{3}{4}x^2 + \frac{3}{2}x - 1$</li>
+          </ul>`,
+        shortIds: []
+      },
+      {
+        id: 9,
+        label: "Câu 9",
+        prompt: String.raw`
+          <p class="mb-2"><strong>a)</strong> Tìm $x$, biết: $x^2 + 9x = 0$.</p>
+          <p><strong>b)</strong> Rút gọn biểu thức sau để thấy rằng giá trị của nó không phụ thuộc vào giá trị của biến: $(x+3)(2x-5) - 2x(x+1) + x + 19$.</p>`,
+        hint: String.raw`a) Đặt nhân tử chung $x$. b) Nhân đa thức với đa thức rồi rút gọn các hạng tử chứa $x^2$ và $x$.`,
+        solution: String.raw`
+          <p class="mb-2"><strong>a)</strong> $x^2 + 9x = 0 \Rightarrow x(x+9) = 0 \Rightarrow x = 0$ hoặc $x + 9 = 0 \Rightarrow x = -9$. Vậy $x \in \{0; -9\}$.</p>
+          <p><strong>b)</strong> $(x+3)(2x-5) - 2x(x+1) + x + 19 = (2x^2 - 5x + 6x - 15) - (2x^2 + 2x) + x + 19 = 2x^2 + x - 15 - 2x^2 - 2x + x + 19 = 4$.</p>
+          <p class="mt-1">Vậy giá trị của biểu thức luôn bằng $4$, không phụ thuộc vào giá trị của biến $x$.</p>`,
+        shortIds: ["9a", "9b"]
+      },
+      {
+        id: 10,
+        label: "Câu 10",
+        prompt: String.raw`
+          <p class="mb-2">Phân tích các đa thức sau thành nhân tử:</p>
+          <div class="space-y-1.5">
+            <div><strong>a)</strong> $15x^2(x-2y) + 10xy(2y-x)$</div>
+            <div><strong>b)</strong> $16x^2 - 24xy + 9y^2$</div>
+            <div><strong>c)</strong> $5a^2 - 5b^2 + 3a - 3b$</div>
+            <div><strong>d)</strong> $x^2 - 8x + 16 - y^2 - 6y - 9$</div>
+            <div><strong>e)</strong> $(a^2 + b^2 - ab)^2 - a^2b^2 - b^2c^2 - c^2a^2$</div>
+          </div>`,
+        hint: String.raw`Chú ý đổi dấu $(2y-x) = -(x-2y)$ ở câu a; nhóm hạng tử tạo hằng đẳng thức hiệu hai bình phương ở câu d và e.`,
+        solution: String.raw`
+          <div class="space-y-2.5">
+            <p><strong>a)</strong> $15x^2(x-2y) + 10xy(2y-x) = 15x^2(x-2y) - 10xy(x-2y) = 5x(x-2y)(3x-2y)$.</p>
+            <p><strong>b)</strong> $16x^2 - 24xy + 9y^2 = (4x)^2 - 2(4x)(3y) + (3y)^2 = (4x-3y)^2$.</p>
+            <p><strong>c)</strong> $5a^2 - 5b^2 + 3a - 3b = 5(a^2 - b^2) + 3(a-b) = 5(a-b)(a+b) + 3(a-b) = (a-b)(5a+5b+3)$.</p>
+            <p><strong>d)</strong> $x^2 - 8x + 16 - y^2 - 6y - 9 = (x^2 - 8x + 16) - (y^2 + 6y + 9) = (x-4)^2 - (y+3)^2 = (x-4-y-3)(x-4+y+3) = (x-y-7)(x+y-1)$.</p>
+            <p><strong>e)</strong> $(a^2 + b^2 - ab)^2 - a^2b^2 - b^2c^2 - c^2a^2 = \left[(a^2+b^2-ab)^2 - a^2b^2\right] - c^2(a^2+b^2)$<br/>
+            $= (a^2+b^2-2ab)(a^2+b^2) - c^2(a^2+b^2) = (a^2+b^2)\left[(a-b)^2 - c^2\right] = (a^2+b^2)(a-b-c)(a-b+c)$.</p>
+          </div>`,
+        shortIds: []
+      },
+      {
+        id: 11,
+        label: "Câu 11",
+        prompt: String.raw`Cho tứ giác $ABCD$ có $\hat{A}=2x$, $\hat{B}=120^\circ$, $\hat{C}=x$ và $\hat{D}=90^\circ$. Tìm số đo của $x$.`,
+        hint: String.raw`Tổng số đo 4 góc của một tứ giác bằng $360^\circ$.`,
+        solution: String.raw`
+          <p>Xét tứ giác $ABCD$, ta có: $\hat{A}+\hat{B}+\hat{C}+\hat{D}=360^\circ$</p>
+          <p>$$\Rightarrow 2x + 120^\circ + x + 90^\circ = 360^\circ \Rightarrow 3x + 210^\circ = 360^\circ \Rightarrow 3x = 150^\circ \Rightarrow x = 50^\circ.$$</p>`,
+        shortIds: ["11"]
+      },
+      {
+        id: 12,
+        label: "Câu 12",
+        hasDualSvg: true,
+        prompt: String.raw`Tìm $x$ trong các hình vẽ sau:`,
+        hint: String.raw`Hình a áp dụng tính chất đường phân giác trong tam giác. Hình b áp dụng định lí Thalès vì $MN \parallel BC$.`,
+        solution: String.raw`
+          <p class="mb-2"><strong>a)</strong> Vì $MD$ là tia phân giác của $\widehat{NMP}$ nên theo tính chất đường phân giác ta có:</p>
+          <p class="mb-2">$$\frac{DP}{DN} = \frac{MP}{MN} \Rightarrow \frac{DP}{4} = \frac{9}{6} = \frac{3}{2} \Rightarrow DP = 6.$$</p>
+          <p class="mb-3">Vậy $x = NP = ND + DP = 4 + 6 = 10$.</p>
+          <p class="mb-2"><strong>b)</strong> Ta có $MB = AB - AM = 12 - 4 = 8$. Vì $MN \parallel BC$, theo định lí Thalès ta có:</p>
+          <p>$$\frac{AM}{MB} = \frac{AN}{NC} \Rightarrow \frac{4}{8} = \frac{x}{10} \Rightarrow x = \frac{4 \cdot 10}{8} = 5.$$</p>`,
+        shortIds: ["12a", "12b"]
+      },
+      {
+        id: 14,
+        label: "Câu 14",
+        hasQ14Svg: true,
+        prompt: String.raw`
+          <p class="mb-1.5">Cho tam giác $ABC$ vuông tại $A$ ($AB > AC$). Kẻ đường cao $AH$ ($H \in BC$), $O$ là trung điểm của $AC$. Trên tia đối của tia $OH$ lấy điểm $E$ sao cho $OE = OH$.</p>
+          <p class="mb-1"><strong>a)</strong> Chứng minh tứ giác $AECH$ là hình chữ nhật.</p>
+          <p><strong>b)</strong> Trên tia đối của tia $HC$ lấy điểm $F$ sao cho $HF = HC$. Chứng minh tứ giác $AEHF$ là hình bình hành.</p>`,
+        hint: String.raw`a) Chứng minh tứ giác $AECH$ là hình bình hành (hai đường chéo cắt nhau tại trung điểm mỗi đường) có một góc vuông $\widehat{AHC} = 90^\circ$. b) Chứng minh $AE \parallel FH$ và $AE = FH$.`,
+        solution: String.raw`
+          <p class="mb-2"><strong>a) Chứng minh $AECH$ là hình chữ nhật:</strong></p>
+          <ul class="list-disc pl-5 space-y-1 mb-3">
+            <li>Xét tứ giác $AECH$ có: $O$ là trung điểm của $AC$ (giả thiết) và $O$ là trung điểm của $EH$ (vì $OE = OH$ và $E$ nằm trên tia đối của tia $OH$).</li>
+            <li>Do đó hai đường chéo $AC$ và $EH$ cắt nhau tại trung điểm của mỗi đường $\Rightarrow AECH$ là hình bình hành.</li>
+            <li>Lại có $AH \perp BC$ nên $\widehat{AHC} = 90^\circ$.</li>
+            <li>Vậy tứ giác $AECH$ là <strong>hình chữ nhật</strong>.</li>
+          </ul>
+          <p class="mb-2"><strong>b) Chứng minh $AEHF$ là hình bình hành:</strong></p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Vì $AECH$ là hình chữ nhật (câu a) nên $AE \parallel HC$ và $AE = HC$.</li>
+            <li>Mặt khác, $F$ thuộc tia đối của tia $HC$ và $HF = HC$ (giả thiết) $\Rightarrow AE \parallel FH$ và $AE = FH$.</li>
+            <li>Tứ giác $AEHF$ có một cặp cạnh đối song song và bằng nhau nên là <strong>hình bình hành</strong>.</li>
+          </ul>`,
+        shortIds: []
+      },
+      {
+        id: 16,
+        label: "Câu 16",
+        hasChart: true,
+        prompt: String.raw`
+          <p class="mb-2">Thống kê số cây xanh trồng được của các tổ trong lớp 8A như sau:</p>
+          <div class="overflow-x-auto rounded-xl border border-slate-200 mb-3">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-navy text-white">
+                <tr>
+                  <th class="px-4 py-2 font-semibold">Tổ</th>
+                  <th class="px-4 py-2 font-semibold">Loại cây trồng</th>
+                  <th class="px-4 py-2 font-semibold text-right">Số cây</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 bg-white">
+                <tr><td class="px-4 py-2 font-medium">Tổ 1</td><td class="px-4 py-2">Cây bàng</td><td class="px-4 py-2 text-right font-semibold">8</td></tr>
+                <tr><td class="px-4 py-2 font-medium">Tổ 2</td><td class="px-4 py-2">Cây phượng</td><td class="px-4 py-2 text-right font-semibold">12</td></tr>
+                <tr><td class="px-4 py-2 font-medium">Tổ 3</td><td class="px-4 py-2">Cây hoa giấy</td><td class="px-4 py-2 text-right font-semibold">16</td></tr>
+                <tr><td class="px-4 py-2 font-medium">Tổ 4</td><td class="px-4 py-2">Cây bằng lăng</td><td class="px-4 py-2 text-right font-semibold">10</td></tr>
+                <tr><td class="px-4 py-2 font-medium">Tổ 5</td><td class="px-4 py-2">Cây hoa sứ</td><td class="px-4 py-2 text-right font-semibold">14</td></tr>
+                <tr class="bg-tealbrand-soft/60 font-bold text-navy">
+                  <td class="px-4 py-2" colspan="2">Tổng cộng</td>
+                  <td class="px-4 py-2 text-right">60 cây</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mb-1"><strong>a)</strong> Số liệu về số cây xanh của mỗi loại là số liệu rời rạc hay liên tục?</p>
+          <p><strong>b)</strong> Lựa chọn biểu đồ phù hợp và vẽ biểu đồ biểu diễn bảng thống kê trên.</p>`,
+        hint: String.raw`Số cây đếm được luôn là số tự nhiên. Với dữ liệu so sánh số lượng giữa các tổ khác nhau, ta chọn biểu đồ cột.`,
+        solution: String.raw`
+          <p class="mb-2"><strong>a)</strong> Số liệu về số cây xanh của mỗi loại là <strong>số liệu rời rạc</strong> (vì chỉ nhận các giá trị là số tự nhiên đếm được).</p>
+          <p><strong>b)</strong> Biểu đồ phù hợp để so sánh số cây trồng được giữa các tổ là <strong>biểu đồ cột</strong> (xem biểu đồ tương tác ở phía trên; di chuột vào từng cột để xem tỉ lệ phần trăm).</p>`,
+        shortIds: ["16a"]
+      }
+    ];
+
+    /* Danh sách Slide cho chế độ Trình chiếu */
+    function buildSlides() {
+      const slides = [
+        { type: "cover", id: "cover", title: "Mở đầu" },
+        ...MCQ_QUESTIONS.map(q => ({ type: "mcq", id: `q-${q.id}`, q, title: q.label })),
+        ...ESSAY_QUESTIONS.map(q => ({ type: "essay", id: `q-${q.id}`, q, title: q.label })),
+        { type: "end", id: "end", title: "Tổng kết" }
+      ];
+      return slides;
+    }
+
+    /* =======================================================
+       TIỆN ÍCH KaTeX, STORAGE, TOAST
+       ======================================================= */
+    function renderMath(el = document.body) {
+      if (typeof renderMathInElement === "function") {
+        try {
+          renderMathInElement(el, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+          document.getElementById("katexFallbackNotice")?.classList.add("hidden");
+        } catch (e) {
+          console.warn("KaTeX render error:", e);
+        }
+      } else {
+        // Fallback notice nếu mất mạng / chưa tải xong CDN
+        setTimeout(() => {
+          if (typeof renderMathInElement === "function") {
+            renderMath(el);
+          } else {
+            document.getElementById("katexFallbackNotice")?.classList.remove("hidden");
+          }
+        }, 700);
+      }
+    }
+
+    function showToast(msg, icon = "✅") {
+      const t = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = msg;
+      document.getElementById("toastIcon").textContent = icon;
+      t.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 3000);
+    }
+
+    function loadStorage() {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORAGE_KEYS.settings) || "null");
+        if (s) state.settings = { ...state.settings, ...s };
+        const p = JSON.parse(localStorage.getItem(STORAGE_KEYS.practice) || "null");
+        if (p) state.practice = { ...state.practice, ...p };
+      } catch (e) {}
+    }
+
+    function saveSettings() {
+      localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(state.settings));
+    }
+
+    function savePractice() {
+      localStorage.setItem(STORAGE_KEYS.practice, JSON.stringify(state.practice));
+    }
+
+    function getSubmissions() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.submissions) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function normalizeShort(str) {
+      return (str || "").toString().trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function checkShortAnswer(shortItem, userVal) {
+      const val = normalizeShort(userVal);
+      if (!val) return false;
+      return shortItem.accept.some(a => normalizeShort(a) === val);
+    }
+
+    /* =======================================================
+       MỤC LỤC & CHUYỂN CHẾ ĐỘ
+       ======================================================= */
+    function renderTOC() {
+      const p1 = document.getElementById("tocPart1");
+      const p2 = document.getElementById("tocPart2");
+
+      p1.innerHTML = MCQ_QUESTIONS.map(q => `
+        <button onclick="jumpToQuestion(${q.id})" class="toc-item px-2 py-1.5 rounded-lg bg-slate-50 hover:bg-navy hover:text-white text-navy text-xs font-semibold border border-slate-200 transition text-center">
+          C.${q.id}
+        </button>
+      `).join("");
+
+      p2.innerHTML = ESSAY_QUESTIONS.map(q => `
+        <button onclick="jumpToQuestion(${q.id})" class="toc-item px-2 py-1.5 rounded-lg bg-slate-50 hover:bg-tealbrand hover:text-white text-navy text-xs font-semibold border border-slate-200 transition text-center">
+          C.${q.id}
+        </button>
+      `).join("");
+    }
+
+    function toggleMobileToc() {
+      const panel = document.getElementById("tocPanel");
+      const chev = document.getElementById("mobileTocChevron");
+      panel.classList.toggle("hidden");
+      chev.classList.toggle("rotate-180");
+    }
+
+    function jumpToQuestion(qId) {
+      if (state.mode === "slides") {
+        const slides = buildSlides();
+        const idx = slides.findIndex(s => s.id === `q-${qId}`);
+        if (idx !== -1) {
+          state.currentSlide = idx;
+          state.slideShowSol = false;
+          render();
+        }
+      } else {
+        const el = document.getElementById(`question-${qId}`);
+        if (el) {
+          const y = el.getBoundingClientRect().top + window.scrollY - 90;
+          window.scrollTo({ top: y, behavior: "smooth" });
+        }
+      }
+      // Thu gọn menu mobile sau khi bấm
+      if (window.innerWidth < 1024) {
+        document.getElementById("tocPanel").classList.add("hidden");
+        document.getElementById("mobileTocChevron").classList.remove("rotate-180");
+      }
+    }
+
+    function updateModeButtons() {
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        const active = btn.dataset.mode === state.mode;
+        if (active) {
+          btn.className = "mode-btn px-3.5 py-2 rounded-xl text-sm font-bold transition flex items-center gap-1.5 whitespace-nowrap bg-navy text-white shadow-sm";
+        } else {
+          btn.className = "mode-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap text-slate-600 hover:bg-white hover:text-navy";
+        }
+      });
+    }
+
+    function switchMode(mode) {
+      state.mode = mode;
+      updateModeButtons();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* =======================================================
+       HỘP CẢNH BÁO CÂU 5 (DÙNG CHUNG)
+       ======================================================= */
+    function renderQ5Warning(extraNote = true) {
+      const configured = state.settings.q5Answer;
+      return `
+        <div class="rounded-xl bg-amber-50 border border-amber-300/90 p-3.5 text-amber-900 text-xs sm:text-sm space-y-2">
+          <p class="leading-relaxed">
+            <strong>⚠ Lưu ý:</strong> Hình vẽ gốc của Câu 5 (Hình 1 – Hình 4) không trích xuất được từ PDF tải lên. Giáo viên vui lòng đối chiếu bản PDF gốc và chọn đáp án đúng trong mục <strong>"Cài đặt GV"</strong>.
+            ${configured ? `<span class="inline-block ml-1 px-2 py-0.5 rounded-full bg-amber-200 font-bold">GV đã chọn tạm: ${configured}</span>` : `Mặc định câu này chưa tính điểm khi chấm tự động.`}
+          </p>
+          ${extraNote ? `
+            <div class="rounded-lg bg-white/80 border border-amber-200 px-3 py-2 text-slate-700 text-xs sm:text-sm">
+              <strong class="text-tealbrand-dark">Ghi nhớ nhanh:</strong> Đường trung bình của tam giác là đoạn thẳng nối <strong>trung điểm</strong> hai cạnh của tam giác ($MA = MB$ và $NA = NC$).
+            </div>
+          ` : ""}
+        </div>`;
+    }
+
+    /* =======================================================
+       CHẾ ĐỘ 1: BÀI GIẢNG
+       ======================================================= */
+    function toggleLectureSol(key) {
+      state.lectureSolOpen[key] = !state.lectureSolOpen[key];
+      render();
+    }
+
+    function setAllLectureSol(open) {
+      MCQ_QUESTIONS.forEach(q => state.lectureSolOpen[`mcq-${q.id}`] = open);
+      ESSAY_QUESTIONS.forEach(q => state.lectureSolOpen[`es-${q.id}`] = open);
+      render();
+    }
+
+    function renderLectureMode() {
+      const mcqHtml = MCQ_QUESTIONS.map(q => {
+        const isOpen = !!state.lectureSolOpen[`mcq-${q.id}`];
+        const correctKey = q.id === 5 ? state.settings.q5Answer : q.answer;
+        return `
+        <article id="question-${q.id}" class="card card-hover p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-navy text-white text-xs font-bold">${q.label}</span>
+              ${q.note ? `<span class="text-[11px] text-slate-400 italic">${q.note}</span>` : ""}
+            </div>
+            <button onclick="toggleLectureSol('mcq-${q.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${isOpen ? 'bg-tealbrand text-white' : 'bg-tealbrand-soft text-tealbrand-dark hover:bg-tealbrand hover:text-white'}">
+              ${isOpen ? "Ẩn lời giải" : "Hiện lời giải"}
+            </button>
+          </div>
+
+          <p class="text-base sm:text-[17px] font-medium text-slate-800 leading-relaxed">${q.prompt}</p>
+
+          ${q.isMissingImage ? renderQ5Warning(true) : ""}
+
+          <div class="grid sm:grid-cols-2 gap-2.5">
+            ${q.options.map(opt => {
+              const isAns = isOpen && correctKey && opt.key === correctKey;
+              return `
+              <div class="px-3.5 py-2.5 rounded-xl border text-sm sm:text-[15px] flex items-center gap-2.5 ${isAns ? 'bg-tealbrand-soft border-tealbrand font-semibold text-navy' : 'bg-slate-50/70 border-slate-200 text-slate-700'}">
+                <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${isAns ? 'bg-tealbrand text-white' : 'bg-white border border-slate-300 text-navy'}">${opt.key}</span>
+                <span>${opt.text}</span>
+              </div>`;
+            }).join("")}
+          </div>
+
+          ${isOpen ? `
+            <div class="solution-box p-4 text-sm text-slate-700 space-y-1">
+              ${correctKey ? `<p class="font-bold text-tealbrand-dark">Đáp án đúng: ${correctKey}</p>` : `<p class="font-bold text-amber-800">Chưa có đáp án cố định (đối chiếu PDF gốc)</p>`}
+              <p class="leading-relaxed">${q.explain}</p>
+            </div>
+          ` : ""}
+        </article>`;
+      }).join("");
+
+      const essayHtml = ESSAY_QUESTIONS.map(q => {
+        const isOpen = !!state.lectureSolOpen[`es-${q.id}`];
+        return `
+        <article id="question-${q.id}" class="card card-hover p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-tealbrand text-white text-xs font-bold">${q.label}</span>
+            <button onclick="toggleLectureSol('es-${q.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${isOpen ? 'bg-navy text-white' : 'bg-navy-soft text-navy hover:bg-navy hover:text-white'}">
+              ${isOpen ? "Ẩn lời giải" : "Hiện lời giải"}
+            </button>
+          </div>
+
+          <div class="text-sm sm:text-base text-slate-800 leading-relaxed">${q.prompt}</div>
+
+          ${q.hasDualSvg ? `
+            <div class="grid sm:grid-cols-2 gap-4 pt-1">
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-center">
+                ${svgQ12a()}
+                <p class="text-xs font-bold text-slate-500 mt-1">Hình a ($MD$ là tia phân giác $\\widehat{NMP}$)</p>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-center">
+                ${svgQ12b()}
+                <p class="text-xs font-bold text-slate-500 mt-1">Hình b ($MN \\parallel BC$)</p>
+              </div>
+            </div>
+          ` : ""}
+
+          ${q.hasQ14Svg ? `
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-center space-y-2">
+              <div class="flex justify-center">
+                <button onclick="toggleQ14Aux()" class="px-3 py-1 rounded-full text-xs font-semibold border transition ${state.auxLineQ14 ? 'bg-tealbrand-soft border-tealbrand text-tealbrand-dark' : 'bg-white border-slate-300 text-slate-600'}">
+                  ${state.auxLineQ14 ? 'Đang hiện đường phụ câu b (điểm F, nét đứt AF)' : 'Bật đường phụ câu b (điểm F)'}
+                </button>
+              </div>
+              ${svgQ14(state.auxLineQ14)}
+            </div>
+          ` : ""}
+
+          ${q.hasChart ? `
+            <div class="space-y-2">
+              <button onclick="state.chartVisible=!state.chartVisible; render();" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-tealbrand-soft text-tealbrand-dark hover:bg-tealbrand hover:text-white transition">
+                ${state.chartVisible ? "Ẩn biểu đồ cột" : "Hiện biểu đồ cột tương tác"}
+              </button>
+              ${state.chartVisible ? `<div class="rounded-xl bg-slate-50 border border-slate-200 p-3 sm:p-4 overflow-x-auto">${svgBarChart()}</div>` : ""}
+            </div>
+          ` : ""}
+
+          ${isOpen ? `
+            <div class="solution-box p-4 text-sm text-slate-700 leading-relaxed">
+              <p class="font-bold text-tealbrand-dark mb-1.5">Lời giải chi tiết:</p>
+              ${q.solution}
+            </div>
+          ` : ""}
+        </article>`;
+      }).join("");
+
+      return `
+        <!-- Thanh công cụ Bài giảng -->
+        <div class="card p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-navy">Chế độ Bài giảng</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Đầy đủ tóm tắt kiến thức, câu hỏi, hình vẽ SVG và lời giải chi tiết từng bước.</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="setAllLectureSol(true)" class="px-3.5 py-2 rounded-xl bg-tealbrand hover:bg-tealbrand-dark text-white text-xs sm:text-sm font-semibold transition">Hiện tất cả lời giải</button>
+            <button onclick="setAllLectureSol(false)" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy text-xs sm:text-sm font-semibold transition">Ẩn tất cả</button>
+          </div>
+        </div>
+
+        <!-- Ghi nhớ nhanh Phần I -->
+        <div class="rounded-2xl bg-gradient-to-r from-navy to-navy-light text-white p-5 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-teal-300 mb-1">Ghi nhớ nhanh — Phần I</p>
+          <p class="text-sm text-slate-100 leading-relaxed">
+            • <strong>Đơn thức</strong> không có biến ở mẫu, không có biến trong căn và không chứa phép cộng/trừ giữa các biến. &nbsp;
+            • <strong>Tổng 4 góc tứ giác lồi</strong> $= 360^\circ$. &nbsp;
+            • <strong>Hình thang cân:</strong> hình thang có hai góc kề một đáy bằng nhau.
+          </p>
+        </div>
+
+        <section class="space-y-4">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-navy px-1">PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn</h3>
+          ${mcqHtml}
+        </section>
+
+        <!-- Ghi nhớ nhanh Phần II -->
+        <div class="rounded-2xl bg-gradient-to-r from-tealbrand-dark to-tealbrand text-white p-5 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-amber-200 mb-1">Ghi nhớ nhanh — Phần II</p>
+          <p class="text-sm text-teal-50 leading-relaxed">
+            • <strong>Tính chất đường phân giác:</strong> $\\frac{DP}{DN} = \\frac{MP}{MN}$. &nbsp;
+            • <strong>Định lí Thalès:</strong> $MN \\parallel BC \\Rightarrow \\frac{AM}{MB} = \\frac{AN}{NC}$. &nbsp;
+            • <strong>Số liệu rời rạc:</strong> nhận các giá trị đếm được (số tự nhiên).
+          </p>
+        </div>
+
+        <section class="space-y-4">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-tealbrand-dark px-1">PHẦN II. Tự luận</h3>
+          ${essayHtml}
+        </section>
+      `;
+    }
+
+    function toggleQ14Aux() {
+      state.auxLineQ14 = !state.auxLineQ14;
+      render();
+    }
+
+    /* =======================================================
+       CHẾ ĐỘ 2: LUYỆN TẬP TƯƠNG TÁC
+       ======================================================= */
+    function answerPracticeMcq(qId, optKey) {
+      state.practice.mcq[qId] = optKey;
+      savePractice();
+      render();
+    }
+    function resetPracticeMcq(qId) {
+      delete state.practice.mcq[qId];
+      savePractice();
+      render();
+    }
+    function checkPracticeShort(id) {
+      const input = document.getElementById(`p-short-${id}`);
+      if (!input) return;
+      state.practice.short[id] = input.value;
+      savePractice();
+      render();
+    }
+    function togglePracticeHint(qId) {
+      state.practice.hints[qId] = !state.practice.hints[qId];
+      savePractice();
+      render();
+    }
+    function togglePracticeSol(qId) {
+      state.practice.solOpen[qId] = !state.practice.solOpen[qId];
+      savePractice();
+      render();
+    }
+    function togglePracticeDone(qId) {
+      state.practice.done[qId] = !state.practice.done[qId];
+      savePractice();
+      render();
+    }
+
+    function getPracticeProgress() {
+      let done = 0;
+      const total = 4 + ESSAY_QUESTIONS.length; // Câu 1-4 + 9 câu tự luận (Câu 5 không tính nếu chưa set)
+      for (let i = 1; i <= 4; i++) {
+        if (state.practice.mcq[i]) done++;
+      }
+      ESSAY_QUESTIONS.forEach(q => {
+        if (state.practice.done[q.id]) done++;
+      });
+      return { done, total, pct: Math.round((done / total) * 100) };
+    }
+
+    function renderPracticeMode() {
+      const prog = getPracticeProgress();
+
+      const mcqHtml = MCQ_QUESTIONS.map(q => {
+        const chosen = state.practice.mcq[q.id];
+        const correctKey = q.id === 5 ? state.settings.q5Answer : q.answer;
+        const canGrade = Boolean(correctKey);
+        const isCorrect = canGrade && chosen === correctKey;
+
+        return `
+        <article id="question-${q.id}" class="card p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-navy text-white text-xs font-bold">${q.label}</span>
+            ${chosen ? `<button onclick="resetPracticeMcq(${q.id})" class="text-xs font-semibold text-slate-500 hover:text-navy underline">Làm lại câu này</button>` : ""}
+          </div>
+
+          <p class="text-base font-medium text-slate-800">${q.prompt}</p>
+          ${q.isMissingImage ? renderQ5Warning(true) : ""}
+
+          <div class="grid sm:grid-cols-2 gap-2.5">
+            ${q.options.map(opt => {
+              let cls = "bg-slate-50 border-slate-200 hover:border-tealbrand hover:bg-tealbrand-soft/40 text-slate-700";
+              if (chosen === opt.key) {
+                if (!canGrade) cls = "bg-amber-100 border-amber-400 text-amber-900 font-semibold";
+                else cls = isCorrect ? "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold" : "bg-rose-50 border-rose-500 text-rose-900 font-semibold";
+              } else if (chosen && canGrade && opt.key === correctKey) {
+                cls = "bg-emerald-50/70 border-emerald-400 text-emerald-900 font-semibold";
+              }
+              return `
+              <button onclick="answerPracticeMcq(${q.id}, '${opt.key}')" class="w-full text-left px-3.5 py-3 rounded-xl border text-sm transition flex items-center gap-2.5 ${cls}">
+                <span class="w-6 h-6 rounded-full bg-white border border-slate-300 flex items-center justify-center text-xs font-bold shrink-0">${opt.key}</span>
+                <span>${opt.text}</span>
+              </button>`;
+            }).join("")}
+          </div>
+
+          ${chosen ? `
+            <div class="rounded-xl p-3.5 text-sm ${!canGrade ? 'bg-amber-50 text-amber-900 border border-amber-200' : (isCorrect ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-rose-50 text-rose-900 border border-rose-200')}">
+              <p class="font-bold mb-1">
+                ${!canGrade ? 'Đã ghi nhận lựa chọn. Chờ giáo viên chọn đáp án đúng trong Cài đặt GV.' : (isCorrect ? '🎉 Chính xác!' : `Chưa đúng. Đáp án đúng là ${correctKey}.`)}
+              </p>
+              <p class="text-slate-700">${q.explain}</p>
+            </div>
+          ` : ""}
+        </article>`;
+      }).join("");
+
+      const essayHtml = ESSAY_QUESTIONS.map(q => {
+        const hintOpen = !!state.practice.hints[q.id];
+        const solOpen = !!state.practice.solOpen[q.id];
+        const isDone = !!state.practice.done[q.id];
+
+        const shortInputs = q.shortIds.map(sid => {
+          const item = SHORT_CHECKS.find(x => x.id === sid);
+          const val = state.practice.short[sid] || "";
+          const checked = val !== "";
+          const ok = checked && checkShortAnswer(item, val);
+          return `
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 flex flex-col sm:flex-row sm:items-center gap-2.5">
+              <div class="text-xs sm:text-sm font-semibold text-navy sm:w-52 shrink-0">${item.label}: <span class="font-normal text-slate-600">${item.title}</span></div>
+              <div class="flex-1 flex items-center gap-2">
+                ${item.type === "select" ? `
+                  <select id="p-short-${sid}" onchange="checkPracticeShort('${sid}')" class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-tealbrand">
+                    <option value="">-- Chọn đáp án --</option>
+                    ${item.options.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("")}
+                  </select>
+                ` : `
+                  <input id="p-short-${sid}" type="text" value="${val.replace(/"/g, '&quot;')}" placeholder="${item.placeholder}" class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-tealbrand" />
+                  <button onclick="checkPracticeShort('${sid}')" class="px-3 py-2 rounded-lg bg-tealbrand hover:bg-tealbrand-dark text-white text-xs font-semibold shrink-0">Kiểm tra</button>
+                `}
+              </div>
+              ${checked ? `<span class="text-xs font-bold shrink-0 ${ok ? 'text-emerald-600' : 'text-rose-600'}">${ok ? '✅ Đúng' : '❌ Thử lại'}</span>` : ""}
+            </div>`;
+        }).join("");
+
+        return `
+        <article id="question-${q.id}" class="card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-tealbrand text-white text-xs font-bold">${q.label}</span>
+            <label class="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer px-2.5 py-1 rounded-lg ${isDone ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'}">
+              <input type="checkbox" ${isDone ? "checked" : ""} onchange="togglePracticeDone(${q.id})" class="accent-tealbrand w-4 h-4" />
+              Em đã làm xong câu này
+            </label>
+          </div>
+
+          <div class="text-sm sm:text-base text-slate-800 leading-relaxed">${q.prompt}</div>
+
+          ${q.hasDualSvg ? `<div class="grid sm:grid-cols-2 gap-4"><div class="rounded-xl bg-slate-50 border p-3">${svgQ12a()}</div><div class="rounded-xl bg-slate-50 border p-3">${svgQ12b()}</div></div>` : ""}
+          ${q.hasQ14Svg ? `<div class="rounded-xl bg-slate-50 border p-3 text-center">${svgQ14(state.auxLineQ14)}</div>` : ""}
+          ${q.hasChart ? `<div class="rounded-xl bg-slate-50 border p-3">${svgBarChart()}</div>` : ""}
+
+          ${shortInputs ? `<div class="space-y-2">${shortInputs}</div>` : ""}
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="togglePracticeHint(${q.id})" class="px-3.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold transition">
+              ${hintOpen ? "Ẩn gợi ý" : "💡 Gợi ý"}
+            </button>
+            <button onclick="togglePracticeSol(${q.id})" class="px-3.5 py-1.5 rounded-lg bg-navy-soft hover:bg-navy text-navy hover:text-white text-xs font-semibold transition">
+              ${solOpen ? "Ẩn lời giải chi tiết" : "Xem lời giải chi tiết"}
+            </button>
+          </div>
+
+          ${hintOpen ? `<div class="rounded-xl bg-amber-50/70 border border-amber-200 p-3 text-xs sm:text-sm text-amber-900"><strong>Gợi ý:</strong> ${q.hint}</div>` : ""}
+          ${solOpen ? `<div class="solution-box p-4 text-sm text-slate-700 leading-relaxed">${q.solution}</div>` : ""}
+        </article>`;
+      }).join("");
+
+      return `
+        <!-- Thanh tiến độ -->
+        <div class="card p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-navy">Chế độ Luyện tập</h2>
+              <p class="text-xs sm:text-sm text-slate-500">Chọn đáp án trắc nghiệm và kiểm tra nhanh các câu tự luận ngắn ngay lập tức.</p>
+            </div>
+            <span class="text-sm font-extrabold text-tealbrand-dark">${prog.done}/${prog.total} câu (${prog.pct}%)</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-navy to-tealbrand transition-all duration-300" style="width:${prog.pct}%"></div>
+          </div>
+        </div>
+
+        <section class="space-y-4">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-navy px-1">PHẦN I. Trắc nghiệm</h3>
+          ${mcqHtml}
+        </section>
+
+        <section class="space-y-4">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-tealbrand-dark px-1">PHẦN II. Tự luận</h3>
+          ${essayHtml}
+        </section>
+      `;
+    }
+
+    /* =======================================================
+       CHẾ ĐỘ 3: LÀM BÀI (KIỂM TRA 45 PHÚT + GỬI GOOGLE SHEETS)
+       ======================================================= */
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function toggleExamTimer() {
+      if (state.exam.submitted) return;
+      if (state.exam.timerRunning) {
+        clearInterval(state.exam.timerInterval);
+        state.exam.timerRunning = false;
+      } else {
+        state.exam.timerRunning = true;
+        state.exam.timerInterval = setInterval(() => {
+          if (state.exam.timeLeft > 0) {
+            state.exam.timeLeft--;
+            const el = document.getElementById("examTimerDisplay");
+            if (el) el.textContent = formatTime(state.exam.timeLeft);
+          } else {
+            clearInterval(state.exam.timerInterval);
+            state.exam.timerRunning = false;
+            submitExam();
+          }
+        }, 1000);
+      }
+      render();
+    }
+
+    function resetExam() {
+      clearInterval(state.exam.timerInterval);
+      state.exam = {
+        name: state.exam.name,
+        className: state.exam.className,
+        timeLeft: 45 * 60,
+        timerRunning: false,
+        timerInterval: null,
+        submitted: false,
+        result: null,
+        answers: { mcq: {}, short: {}, essay: {} }
+      };
+      render();
+    }
+
+    async function submitExam() {
+      const nameInput = document.getElementById("examName");
+      const classInput = document.getElementById("examClass");
+      if (nameInput) state.exam.name = nameInput.value.trim();
+      if (classInput) state.exam.className = classInput.value.trim();
+
+      if (!state.exam.name) {
+        showToast("Vui lòng nhập Họ và tên trước khi nộp bài!", "⚠️");
+        nameInput?.focus();
+        return;
+      }
+
+      clearInterval(state.exam.timerInterval);
+      state.exam.timerRunning = false;
+
+      // Chấm điểm tự động trên thang 10
+      let correctCount = 0;
+      let totalGradable = 0;
+      const details = [];
+
+      // Trắc nghiệm
+      MCQ_QUESTIONS.forEach(q => {
+        const correctKey = q.id === 5 ? state.settings.q5Answer : q.answer;
+        const userAns = state.exam.answers.mcq[q.id] || "";
+        if (correctKey) {
+          totalGradable++;
+          const ok = userAns === correctKey;
+          if (ok) correctCount++;
+          details.push({ label: q.label, user: userAns || "Bỏ trống", expected: correctKey, ok });
+        } else {
+          details.push({ label: q.label, user: userAns || "Bỏ trống", expected: "Chưa set", ok: null });
+        }
+      });
+
+      // Tự luận ngắn
+      SHORT_CHECKS.forEach(item => {
+        totalGradable++;
+        const userAns = state.exam.answers.short[item.id] || "";
+        const ok = checkShortAnswer(item, userAns);
+        if (ok) correctCount++;
+        details.push({ label: item.label, user: userAns || "Bỏ trống", expected: item.accept[0], ok });
+      });
+
+      const score = totalGradable > 0 ? Math.round((correctCount / totalGradable) * 100) / 10 : 0;
+      const elapsedSec = 45 * 60 - state.exam.timeLeft;
+      const duration = formatTime(elapsedSec);
+      const record = {
+        timestamp: new Date().toLocaleString("vi-VN"),
+        name: state.exam.name,
+        className: state.exam.className || "—",
+        score,
+        correctCount,
+        totalGradable,
+        duration,
+        answers: state.exam.answers
+      };
+
+      // Lưu vào localStorage
+      const subs = getSubmissions();
+      subs.unshift(record);
+      localStorage.setItem(STORAGE_KEYS.submissions, JSON.stringify(subs));
+
+      // Gửi Google Sheets nếu có URL
+      let sheetStatus = "not_configured";
+      const sheetUrl = (state.settings.sheetUrl || "").trim();
+      if (sheetUrl) {
+        try {
+          await fetch(sheetUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(record)
+          });
+          sheetStatus = "sent";
+        } catch (err) {
+          sheetStatus = "error";
+        }
+      }
+
+      state.exam.submitted = true;
+      state.exam.result = { record, details, sheetStatus };
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(`Đã nộp bài! Điểm: ${score}/10`, "🎉");
+    }
+
+    function renderExamMode() {
+      const r = state.exam.result;
+
+      const resultBanner = state.exam.submitted && r ? `
+        <div class="card p-6 border-2 border-tealbrand bg-gradient-to-br from-white to-tealbrand-soft/40 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-tealbrand-dark">Kết quả bài làm</span>
+              <h3 class="text-2xl font-extrabold text-navy mt-0.5">${r.record.name} — Lớp ${r.record.className}</h3>
+              <p class="text-xs text-slate-500">Nộp lúc ${r.record.timestamp} • Thời gian làm: ${r.record.duration}</p>
+            </div>
+            <div class="text-center bg-navy text-white px-6 py-3 rounded-2xl shadow-sm">
+              <div class="text-3xl font-extrabold leading-none">${r.record.score}</div>
+              <div class="text-[11px] text-slate-200 mt-1">Đúng ${r.record.correctCount}/${r.record.totalGradable} câu</div>
+            </div>
+          </div>
+
+          <div class="rounded-xl px-4 py-2.5 text-xs sm:text-sm ${r.sheetStatus === 'sent' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-slate-50 text-slate-700 border border-slate-200'}">
+            ${r.sheetStatus === 'sent'
+              ? '✅ Đã gửi điểm thành công về Google Sheets của giáo viên và lưu vào lịch sử trên máy này.'
+              : r.sheetStatus === 'error'
+                ? '⚠️ Đã lưu kết quả trên máy này nhưng không gửi được tới Google Sheets. Vui lòng kiểm tra lại URL Web App trong Cài đặt GV.'
+                : '💾 Đã lưu kết quả vào lịch sử trên máy này. (Giáo viên có thể dán URL Google Sheets trong mục "Cài đặt GV" để tự động nhận điểm online.)'}
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <table class="w-full text-xs sm:text-sm">
+              <thead class="bg-slate-100 text-navy">
+                <tr>
+                  <th class="px-3 py-2 text-left">Câu</th>
+                  <th class="px-3 py-2 text-left">Bài làm của em</th>
+                  <th class="px-3 py-2 text-left">Đáp án</th>
+                  <th class="px-3 py-2 text-center">Kết quả</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${r.details.map(d => `
+                  <tr>
+                    <td class="px-3 py-2 font-semibold">${d.label}</td>
+                    <td class="px-3 py-2">${d.user}</td>
+                    <td class="px-3 py-2 text-slate-600">${d.expected}</td>
+                    <td class="px-3 py-2 text-center">${d.ok === null ? '—' : (d.ok ? '✅' : '❌')}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+
+          <button onclick="resetExam()" class="px-4 py-2 rounded-xl bg-navy hover:bg-navy-light text-white text-sm font-semibold transition">Làm lại đề mới</button>
+        </div>
+      ` : "";
+
+      return `
+        ${resultBanner}
+
+        <!-- Header Thông tin học sinh + Đồng hồ 45 phút -->
+        <div class="card p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-navy">Chế độ Làm bài kiểm tra (45 phút)</h2>
+              <p class="text-xs sm:text-sm text-slate-500">Điền họ tên, làm đủ trắc nghiệm + câu trả lời ngắn rồi bấm <strong>Nộp bài</strong>.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <div id="examTimerDisplay" class="px-4 py-2 rounded-xl bg-navy text-white font-mono text-xl font-extrabold tracking-wider ${state.exam.timerRunning ? 'pulse-soft' : ''}">
+                ${formatTime(state.exam.timeLeft)}
+              </div>
+              <button onclick="toggleExamTimer()" class="px-3.5 py-2.5 rounded-xl bg-tealbrand-soft hover:bg-tealbrand text-tealbrand-dark hover:text-white text-xs font-bold transition">
+                ${state.exam.timerRunning ? "Tạm dừng" : "Bắt đầu"}
+              </button>
+              <button onclick="resetExam()" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Làm lại</button>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3 pt-1">
+            <input id="examName" type="text" value="${state.exam.name.replace(/"/g, '&quot;')}" oninput="state.exam.name=this.value" placeholder="Họ và tên học sinh (bắt buộc)" class="px-4 py-2.5 rounded-xl border border-slate-300 focus:border-tealbrand focus:ring-2 focus:ring-tealbrand/20 outline-none text-sm" />
+            <input id="examClass" type="text" value="${state.exam.className.replace(/"/g, '&quot;')}" oninput="state.exam.className=this.value" placeholder="Lớp (VD: 8A)" class="px-4 py-2.5 rounded-xl border border-slate-300 focus:border-tealbrand focus:ring-2 focus:ring-tealbrand/20 outline-none text-sm" />
+          </div>
+        </div>
+
+        <!-- PHẦN I -->
+        <section class="space-y-4">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-navy px-1">PHẦN I. Trắc nghiệm (Câu 1 – Câu 5)</h3>
+          ${MCQ_QUESTIONS.map(q => {
+            const chosen = state.exam.answers.mcq[q.id];
+            return `
+            <article id="question-${q.id}" class="card p-5 space-y-3">
+              <div class="flex items-center gap-2"><span class="px-2.5 py-1 rounded-lg bg-navy text-white text-xs font-bold">${q.label}</span></div>
+              <p class="text-sm sm:text-base font-medium text-slate-800">${q.prompt}</p>
+              ${q.isMissingImage ? renderQ5Warning(false) : ""}
+              <div class="grid sm:grid-cols-2 gap-2">
+                ${q.options.map(opt => `
+                  <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border cursor-pointer text-sm transition ${chosen === opt.key ? 'bg-tealbrand-soft border-tealbrand font-semibold text-navy' : 'bg-slate-50 border-slate-200 hover:bg-slate-100'}">
+                    <input type="radio" name="exam-mcq-${q.id}" value="${opt.key}" ${chosen === opt.key ? "checked" : ""} onchange="state.exam.answers.mcq[${q.id}]='${opt.key}'" class="accent-tealbrand" />
+                    <span class="font-bold text-navy">${opt.key}.</span>
+                    <span>${opt.text}</span>
+                  </label>
+                `).join("")}
+              </div>
+            </article>`;
+          }).join("")}
+        </section>
+
+        <!-- PHẦN II -->
+        <section class="space-y-4">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-tealbrand-dark px-1">PHẦN II. Tự luận (Điền nhanh đáp số + ghi chú bài làm)</h3>
+          ${ESSAY_QUESTIONS.map(q => `
+            <article id="question-${q.id}" class="card p-5 space-y-3">
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-tealbrand text-white text-xs font-bold">${q.label}</span>
+              <div class="text-sm sm:text-base text-slate-800">${q.prompt}</div>
+              ${q.hasDualSvg ? `<div class="grid sm:grid-cols-2 gap-3"><div class="rounded-xl bg-slate-50 border p-2">${svgQ12a()}</div><div class="rounded-xl bg-slate-50 border p-2">${svgQ12b()}</div></div>` : ""}
+              ${q.hasQ14Svg ? `<div class="rounded-xl bg-slate-50 border p-2">${svgQ14(true)}</div>` : ""}
+
+              ${q.shortIds.map(sid => {
+                const item = SHORT_CHECKS.find(x => x.id === sid);
+                const val = state.exam.answers.short[sid] || "";
+                return `
+                  <div class="flex flex-col sm:flex-row sm:items-center gap-2 bg-slate-50 rounded-xl p-3 border border-slate-200">
+                    <span class="text-xs sm:text-sm font-bold text-navy sm:w-44 shrink-0">Đáp số ${item.label}:</span>
+                    ${item.type === "select" ? `
+                      <select onchange="state.exam.answers.short['${sid}']=this.value" class="flex-1 px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm outline-none focus:border-tealbrand">
+                        <option value="">-- Chọn --</option>
+                        ${item.options.map(o => `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`).join("")}
+                      </select>
+                    ` : `
+                      <input type="text" value="${val.replace(/"/g, '&quot;')}" oninput="state.exam.answers.short['${sid}']=this.value" placeholder="${item.placeholder}" class="flex-1 px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm outline-none focus:border-tealbrand" />
+                    `}
+                  </div>`;
+              }).join("")}
+
+              ${q.shortIds.length === 0 ? `
+                <textarea rows="2" oninput="state.exam.answers.essay[${q.id}]=this.value" placeholder="Ghi chú hướng giải / kết quả câu ${q.id} (giáo viên xem lại nếu cần)..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-tealbrand outline-none text-xs sm:text-sm">${state.exam.answers.essay[q.id] || ""}</textarea>
+              ` : ""}
+            </article>
+          `).join("")}
+        </section>
+
+        <!-- Submit bar -->
+        <div class="card p-5 flex flex-wrap items-center justify-between gap-3">
+          <p class="text-xs sm:text-sm text-slate-500">Kiểm tra lại họ tên và đáp án trước khi nộp bài nhé.</p>
+          <button onclick="submitExam()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-navy to-tealbrand hover:opacity-95 text-white font-bold text-sm sm:text-base shadow-md transition">
+            Nộp bài &amp; Chấm điểm
+          </button>
+        </div>
+      `;
+    }
+
+    /* =======================================================
+       CHẾ ĐỘ 4: TRÌNH CHIẾU (SLIDES 16:9 CHO TIVI LỚP HỌC)
+       ======================================================= */
+    function prevSlide() {
+      if (state.currentSlide > 0) {
+        state.currentSlide--;
+        state.slideShowSol = false;
+        render();
+      }
+    }
+    function nextSlide() {
+      const total = buildSlides().length;
+      if (state.currentSlide < total - 1) {
+        state.currentSlide++;
+        state.slideShowSol = false;
+        render();
+      }
+    }
+    function toggleSlideSol() {
+      state.slideShowSol = !state.slideShowSol;
+      render();
+    }
+    function toggleFullscreenSlide() {
+      const el = document.getElementById("slideContainer");
+      if (!document.fullscreenElement) {
+        el?.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.();
+      }
+    }
+
+    function renderSlidesMode() {
+      const slides = buildSlides();
+      const s = slides[state.currentSlide] || slides[0];
+      let inner = "";
+
+      if (s.type === "cover") {
+        inner = `
+          <div class="h-full flex flex-col items-center justify-center text-center bg-gradient-to-br from-navy via-navy-light to-tealbrand text-white p-8 rounded-2xl">
+            <span class="px-4 py-1.5 rounded-full bg-white/15 text-teal-200 text-sm font-bold tracking-wider uppercase mb-5">Trường THCS Tân Xuân</span>
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">ÔN TẬP TOÁN 8 — ĐỀ 8</h2>
+            <p class="text-base sm:text-xl text-slate-100 max-w-2xl mb-8">Hệ thống Bài giảng • Trắc nghiệm • Tự luận • Hình học &amp; Thống kê</p>
+            <div class="flex flex-wrap justify-center gap-3 text-sm font-semibold">
+              <span class="px-3.5 py-2 rounded-xl bg-white/10">Phím ← / → để chuyển slide</span>
+              <span class="px-3.5 py-2 rounded-xl bg-white/10">Phím Space để hiện/ẩn lời giải</span>
+            </div>
+          </div>`;
+      } else if (s.type === "end") {
+        inner = `
+          <div class="h-full flex flex-col items-center justify-center text-center bg-gradient-to-br from-tealbrand-dark to-navy text-white p-8 rounded-2xl">
+            <div class="text-5xl mb-4">🎉</div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold mb-3">HOÀN THÀNH ĐỀ 8!</h2>
+            <p class="text-base sm:text-xl text-teal-100 max-w-xl mb-6">Chúc các em học sinh lớp 8 ôn tập thật tốt và đạt điểm cao trong kì thi!</p>
+            <p class="text-sm text-slate-200">Thiết kế bởi VD • Trường THCS Tân Xuân</p>
+          </div>`;
+      } else if (s.type === "mcq") {
+        const q = s.q;
+        const correctKey = q.id === 5 ? state.settings.q5Answer : q.answer;
+        inner = `
+          <div class="slide-content h-full flex flex-col justify-between p-6 sm:p-10 bg-white rounded-2xl overflow-y-auto">
+            <div class="space-y-5">
+              <div class="flex items-center justify-between">
+                <span class="px-3.5 py-1.5 rounded-xl bg-navy text-white text-sm font-extrabold">PHẦN I • ${q.label}</span>
+                <span class="text-sm font-semibold text-slate-400">Slide ${state.currentSlide + 1} / ${slides.length}</span>
+              </div>
+              <p class="text-xl sm:text-2xl font-semibold text-slate-800 leading-snug">${q.prompt}</p>
+              ${q.isMissingImage ? renderQ5Warning(true) : ""}
+              <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                ${q.options.map(opt => {
+                  const isAns = state.slideShowSol && correctKey && opt.key === correctKey;
+                  return `
+                  <div class="px-5 py-4 rounded-2xl border-2 text-lg sm:text-xl flex items-center gap-3 ${isAns ? 'bg-tealbrand-soft border-tealbrand font-bold text-navy' : 'bg-slate-50 border-slate-200 text-slate-700'}">
+                    <span class="w-9 h-9 rounded-full flex items-center justify-center text-base font-extrabold shrink-0 ${isAns ? 'bg-tealbrand text-white' : 'bg-white border-2 border-slate-300 text-navy'}">${opt.key}</span>
+                    <span>${opt.text}</span>
+                  </div>`;
+                }).join("")}
+              </div>
+            </div>
+            ${state.slideShowSol ? `
+              <div class="solution-box mt-5 p-4 text-base sm:text-lg text-slate-800">
+                ${correctKey ? `<strong class="text-tealbrand-dark">Đáp án ${correctKey}: </strong>` : ""}${q.explain}
+              </div>
+            ` : `<div class="mt-4 text-center text-sm text-slate-400">Nhấn <strong>Space</strong> hoặc nút <strong>Hiện lời giải</strong> để xem đáp án</div>`}
+          </div>`;
+      } else {
+        const q = s.q;
+        inner = `
+          <div class="slide-content h-full flex flex-col justify-between p-6 sm:p-8 bg-white rounded-2xl overflow-y-auto">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="px-3.5 py-1.5 rounded-xl bg-tealbrand text-white text-sm font-extrabold">PHẦN II • ${q.label}</span>
+                <span class="text-sm font-semibold text-slate-400">Slide ${state.currentSlide + 1} / ${slides.length}</span>
+              </div>
+              <div class="text-base sm:text-xl text-slate-800 leading-relaxed">${q.prompt}</div>
+              ${q.hasDualSvg ? `<div class="grid sm:grid-cols-2 gap-4 items-center"><div class="bg-slate-50 rounded-xl p-2 border">${svgQ12a()}</div><div class="bg-slate-50 rounded-xl p-2 border">${svgQ12b()}</div></div>` : ""}
+              ${q.hasQ14Svg ? `<div class="bg-slate-50 rounded-xl p-3 border">${svgQ14(true)}</div>` : ""}
+              ${q.hasChart ? `<div class="bg-slate-50 rounded-xl p-3 border">${svgBarChart()}</div>` : ""}
+            </div>
+            ${state.slideShowSol ? `
+              <div class="solution-box mt-4 p-4 text-sm sm:text-lg text-slate-800 leading-relaxed">
+                <p class="font-bold text-tealbrand-dark mb-1">Lời giải:</p>
+                ${q.solution}
+              </div>
+            ` : ""}
+          </div>`;
+      }
+
+      return `
+        <div id="slideContainer" class="space-y-3 bg-surface">
+          <div class="slide-stage card overflow-hidden">${inner}</div>
+          <div class="card px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <button onclick="prevSlide()" ${state.currentSlide === 0 ? "disabled" : ""} class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-navy font-bold text-sm transition">← Trước</button>
+              <button onclick="nextSlide()" ${state.currentSlide === slides.length - 1 ? "disabled" : ""} class="px-4 py-2 rounded-xl bg-navy hover:bg-navy-light disabled:opacity-40 text-white font-bold text-sm transition">Tiếp →</button>
+            </div>
+            <div class="flex items-center gap-2">
+              ${(s.type === "mcq" || s.type === "essay") ? `
+                <button onclick="toggleSlideSol()" class="px-4 py-2 rounded-xl ${state.slideShowSol ? 'bg-tealbrand text-white' : 'bg-tealbrand-soft text-tealbrand-dark'} font-bold text-sm transition">
+                  ${state.slideShowSol ? "Ẩn lời giải (Space)" : "Hiện lời giải (Space)"}
+                </button>
+              ` : ""}
+              <button onclick="toggleFullscreenSlide()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy font-semibold text-sm transition">⛶ Toàn màn hình</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =======================================================
+       RENDER CHÍNH + PHÍM TẮT
+       ======================================================= */
+    function render() {
+      const container = document.getElementById("appContent");
+      if (state.mode === "lecture") container.innerHTML = renderLectureMode();
+      else if (state.mode === "practice") container.innerHTML = renderPracticeMode();
+      else if (state.mode === "exam") container.innerHTML = renderExamMode();
+      else if (state.mode === "slides") container.innerHTML = renderSlidesMode();
+
+      renderMath(container);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (state.mode !== "slides") return;
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") return;
+      if (e.key === "ArrowRight") { e.preventDefault(); nextSlide(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); prevSlide(); }
+      else if (e.key === " ") { e.preventDefault(); toggleSlideSol(); }
+    });
+
+    /* =======================================================
+       MODAL CÀI ĐẶT GIÁO VIÊN
+       ======================================================= */
+    function openTeacherModal() {
+      document.getElementById("sheetUrlInput").value = state.settings.sheetUrl || "";
+      document.querySelectorAll('input[name="q5Ans"]').forEach(r => {
+        r.checked = r.value === (state.settings.q5Answer || "");
+      });
+      renderSubmissionsList();
+      document.getElementById("teacherModal").classList.remove("hidden");
+    }
+
+    function closeTeacherModal() {
+      document.getElementById("teacherModal").classList.add("hidden");
+    }
+
+    function saveTeacherSettings() {
+      state.settings.sheetUrl = document.getElementById("sheetUrlInput").value.trim();
+      const selectedQ5 = document.querySelector('input[name="q5Ans"]:checked');
+      state.settings.q5Answer = selectedQ5 ? selectedQ5.value : "";
+      saveSettings();
+      closeTeacherModal();
+      render();
+      showToast("Đã lưu cài đặt giáo viên!", "✅");
+    }
+
+    function toggleGasCode() {
+      document.getElementById("gasCodeBox").classList.toggle("hidden");
+    }
+
+    function copyGasCode() {
+      const code = document.getElementById("gasCodePre").textContent;
+      const ta = document.createElement("textarea");
+      ta.value = code;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("Đã copy mã Google Apps Script!", "📋");
+    }
+
+    function renderSubmissionsList() {
+      const subs = getSubmissions();
+      document.getElementById("subCount").textContent = subs.length;
+      const el = document.getElementById("submissionsList");
+      if (!subs.length) {
+        el.innerHTML = `<p class="p-4 text-center text-slate-400">Chưa có bài nộp nào trên thiết bị này.</p>`;
+        return;
+      }
+      el.innerHTML = `
+        <table class="w-full text-left">
+          <thead class="bg-slate-100 text-navy">
+            <tr>
+              <th class="px-3 py-2">Thời gian</th>
+              <th class="px-3 py-2">Họ tên</th>
+              <th class="px-3 py-2">Lớp</th>
+              <th class="px-3 py-2 text-right">Điểm</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            ${subs.map(s => `
+              <tr>
+                <td class="px-3 py-2 text-slate-500 whitespace-nowrap">${s.timestamp}</td>
+                <td class="px-3 py-2 font-semibold text-navy">${s.name}</td>
+                <td class="px-3 py-2">${s.className}</td>
+                <td class="px-3 py-2 text-right font-bold text-tealbrand-dark">${s.score}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>`;
+    }
+
+    function exportSubmissionsCSV() {
+      const subs = getSubmissions();
+      if (!subs.length) {
+        showToast("Chưa có dữ liệu để xuất CSV!", "ℹ️");
+        return;
+      }
+      const header = ["Thời gian", "Họ tên", "Lớp", "Điểm", "Số câu đúng", "Tổng câu chấm", "Thời gian làm"];
+      const rows = subs.map(s => [s.timestamp, s.name, s.className, s.score, s.correctCount, s.totalGradable, s.duration]
+        .map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
+      const csv = "\uFEFF" + [header.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "diem-on-tap-toan-8-de-8.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Đã xuất file CSV!", "📥");
+    }
+
+    function clearSubmissions() {
+      localStorage.removeItem(STORAGE_KEYS.submissions);
+      renderSubmissionsList();
+      showToast("Đã xóa lịch sử bài nộp!", "🗑️");
+    }
+
+    /* =======================================================
+       KHỞI TẠO
+       ======================================================= */
+    window.addEventListener("DOMContentLoaded", () => {
+      loadStorage();
+      renderTOC();
+      updateModeButtons();
+      render();
+    });
+  </script>
+</body>
+</html>
